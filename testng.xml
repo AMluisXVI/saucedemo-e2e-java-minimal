@@ -1,0 +1,18 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- parallel="tests": each <test> block runs in its own thread, so Chrome and Firefox run at the same time.
+     thread-count="2": two threads, one per browser. -->
+<suite name="SauceDemo" parallel="tests" thread-count="2">
+    <!-- Same test class in both blocks. Only the "browser" parameter changes; BaseTest reads it. -->
+    <test name="Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="tests.CheckoutTest"/>
+        </classes>
+    </test>
+    <test name="Firefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="tests.CheckoutTest"/>
+        </classes>
+    </test>
+</suite>
