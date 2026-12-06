@@ -8,7 +8,7 @@
 
 Automated UI tests for [saucedemo.com](https://www.saucedemo.com/) written in Java with Selenium WebDriver and TestNG. They run in **Chrome and Firefox at the same time** and produce an Allure report.
 
-**Highlights:** 2 use cases × 2 data rows × 2 browsers = 8 tests · Page Object Model · TestNG `@DataProvider` · CSS and XPath locators · Allure report · [documentation (PDF, Spanish)](docs/Documentacion-SauceDemo-Junior.pdf).
+**Highlights:** 2 use cases × 2 data rows × 2 browsers = 8 tests · Page Object Model · TestNG `@DataProvider` · CSS and XPath locators · Allure report.
 
 > This is the **minimal version**. The full version, with Cucumber (BDD), Log4j2 and more design patterns: [saucedemo-e2e-java](https://github.com/AMluisXVI/saucedemo-e2e-java).
 
@@ -32,7 +32,6 @@ Locators use **CSS selectors** (for example `#user-name`, `.shopping_cart_link`)
 ```
 ├── pom.xml                  # libraries and plugins
 ├── testng.xml               # Chrome and Firefox in parallel
-├── docs/                    # documentation (PDF, Spanish) and its source
 └── src/test
     ├── java
     │   ├── pages            # Page Object Model: one class per page
@@ -71,13 +70,7 @@ The first time, Maven downloads the Allure tool. In the *Suites* tab the tests a
 
 | Overview | Test detail |
 |---|---|
-| ![Allure overview](docs/source/img/overview.png) | ![Allure test detail](docs/source/img/test.png) |
-
-<a id="documentation"></a>
-<img src=".github/readme/s05.svg" width="100%" alt="Documentation"/>
-
-
-[`docs/Documentacion-SauceDemo-Junior.pdf`](docs/Documentacion-SauceDemo-Junior.pdf) explains the task, the code and how to run it (in Spanish). Its source is in `docs/source/`.
+| ![Allure overview](.github/readme/overview.png) | ![Allure test detail](.github/readme/test.png) |
 
 <br>
 
