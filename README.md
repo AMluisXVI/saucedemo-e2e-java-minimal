@@ -2,6 +2,8 @@
 
 Automated UI tests for <https://www.saucedemo.com/> written in Java with Selenium WebDriver and TestNG. They run in **Chrome and Firefox at the same time**.
 
+> This is the minimal version. The full version, with Cucumber (BDD), Log4j2 and more design patterns: <https://github.com/AMluisXVI/saucedemo-e2e-java>
+
 ## What is tested
 
 | Test | Steps |
