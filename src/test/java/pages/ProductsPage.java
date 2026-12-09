@@ -1,7 +1,11 @@
 package pages;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Page Object for the products page (the catalog shown after login). */
 public class ProductsPage {
@@ -41,6 +45,8 @@ public class ProductsPage {
     /** Clicks the cart icon at the top right. Returns the next page: the cart. */
     public CartPage goToCart() {
         driver.findElement(cartLink).click();
+        // Wait for the cart page: the catalog also has ".inventory_item_name", so reading too early gets stale elements
+        new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.urlContains("cart.html"));
         return new CartPage(driver);
     }
 }
