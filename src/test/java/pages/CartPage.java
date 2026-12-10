@@ -7,12 +7,12 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-/** Page Object for the cart page. */
+/** Page Object de la página del carrito. */
 public class CartPage {
 
     private WebDriver driver;
 
-    // ".inventory_item_name" matches the name of every product in the cart, so it can find several elements.
+    // ".inventory_item_name" coincide con el nombre de cada producto del carrito, así que puede encontrar varios elementos.
     private By productNames = By.cssSelector(".inventory_item_name");
     private By checkoutButton = By.cssSelector("#checkout");
 
@@ -20,17 +20,17 @@ public class CartPage {
         this.driver = driver;
     }
 
-    /** Returns the names of all products in the cart, so the test can check them. */
+    /** Devuelve los nombres de todos los productos del carrito, para que el test los compruebe. */
     public List<String> getProductNames() {
         List<String> names = new ArrayList<>();
-        // findElements (with an "s") returns a list with every element that matches
+        // findElements (con "s") devuelve una lista con todos los elementos que coinciden
         for (WebElement element : driver.findElements(productNames)) {
             names.add(element.getText());
         }
         return names;
     }
 
-    /** Clicks Checkout. Returns the next page: the checkout steps. */
+    /** Hace clic en Checkout. Devuelve la siguiente página: los pasos del checkout. */
     public CheckoutPage checkout() {
         driver.findElement(checkoutButton).click();
         return new CheckoutPage(driver);

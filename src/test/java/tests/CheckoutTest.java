@@ -10,12 +10,12 @@ import pages.LoginPage;
 import pages.ProductsPage;
 
 /**
- * The two use cases of the task. Each test runs once per row of its @DataProvider,
- * and testng.xml runs everything in Chrome and in Firefox: 4 runs x 2 browsers = 8 tests.
+ * Los dos casos de uso de la tarea. Cada test corre una vez por fila de su @DataProvider,
+ * y testng.xml corre todo en Chrome y en Firefox: 4 ejecuciones x 2 navegadores = 8 tests.
  */
 public class CheckoutTest extends BaseTest {
 
-    /** Test data for UC-1: one product per row. To test another product, add a row. */
+    /** Datos de prueba para UC-1: un producto por fila. Para probar otro producto, agrega una fila. */
     @DataProvider(name = "oneProduct")
     public Object[][] oneProduct() {
         return new Object[][] {
@@ -24,7 +24,7 @@ public class CheckoutTest extends BaseTest {
         };
     }
 
-    /** Test data for UC-2: two products per row. */
+    /** Datos de prueba para UC-2: dos productos por fila. */
     @DataProvider(name = "twoProducts")
     public Object[][] twoProducts() {
         return new Object[][] {
@@ -33,12 +33,12 @@ public class CheckoutTest extends BaseTest {
         };
     }
 
-    /** UC-1: log in, add one product, check the cart, fill in the form and finish the order. */
+    /** UC-1: iniciar sesión, agregar un producto, revisar el carrito, llenar el formulario y terminar la compra. */
     @Test(dataProvider = "oneProduct", description = "UC-1: checkout with one item")
     public void checkoutOneItem(String product) {
-        // Each page method returns the next page, so the test reads like the user's path through the site
+        // Cada método de página devuelve la siguiente página, así el test se lee como el recorrido del usuario por el sitio
         ProductsPage productsPage = new LoginPage(driver).login("standard_user", "secret_sauce");
-        // Assert = a check. If it is not true, the test fails and shows the message.
+        // Assert = una comprobación. Si no se cumple, el test falla y muestra el mensaje.
         Assert.assertEquals(productsPage.getTitle(), "Products");
 
         productsPage.addToCart(product);
@@ -51,13 +51,13 @@ public class CheckoutTest extends BaseTest {
         Assert.assertEquals(checkoutPage.getSuccessMessage(), "Thank you for your order!");
     }
 
-    /** UC-2: the same flow with two products, plus a check that the price is the sum of both products. */
+    /** UC-2: el mismo flujo con dos productos, más una comprobación de que el total es la suma de ambos precios. */
     @Test(dataProvider = "twoProducts", description = "UC-2: checkout with two items")
     public void checkoutTwoItems(String firstProduct, String secondProduct) {
         ProductsPage productsPage = new LoginPage(driver).login("standard_user", "secret_sauce");
         Assert.assertEquals(productsPage.getTitle(), "Products");
 
-        // Read both prices in the catalog first, to compare them with the total later
+        // Primero lee los dos precios en el catálogo, para compararlos luego con el total
         double expectedTotal = productsPage.getPrice(firstProduct) + productsPage.getPrice(secondProduct);
         productsPage.addToCart(firstProduct);
         productsPage.addToCart(secondProduct);
@@ -69,8 +69,8 @@ public class CheckoutTest extends BaseTest {
         CheckoutPage checkoutPage = cartPage.checkout();
         checkoutPage.fillInformation("Jane", "Smith", "54321");
 
-        // "Item total" is the price before tax, so it must equal the sum of both products.
-        // 0.01 is the allowed difference, because double can be a tiny bit off (7.99 + 49.99 = 57.980000000000004).
+        // "Item total" es el precio antes de impuestos, así que debe ser igual a la suma de los dos productos.
+        // 0.01 es la diferencia permitida, porque double puede desviarse un poquito (7.99 + 49.99 = 57.980000000000004).
         Assert.assertEquals(checkoutPage.getItemTotal(), expectedTotal, 0.01, "Item total is not the sum of the product prices");
 
         checkoutPage.finish();

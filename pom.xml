@@ -13,22 +13,22 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <!-- Libraries. Maven downloads them the first time. -->
+    <!-- Librerías. Maven las descarga la primera vez. -->
     <dependencies>
-        <!-- Selenium WebDriver: controls the browser -->
+        <!-- Selenium WebDriver: controla el navegador -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>4.53.0</version>
         </dependency>
-        <!-- TestNG: runs the tests, runs them in parallel and gives the asserts -->
+        <!-- TestNG: ejecuta los tests, los corre en paralelo y da los asserts -->
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>7.12.0</version>
             <scope>test</scope>
         </dependency>
-        <!-- Allure for TestNG: saves the results that the Allure report is built from -->
+        <!-- Allure para TestNG: guarda los resultados con los que se arma el reporte de Allure -->
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-testng</artifactId>
@@ -39,7 +39,7 @@
 
     <build>
         <plugins>
-            <!-- Surefire runs the tests with "mvn test". It uses testng.xml, where the two browsers are. -->
+            <!-- Surefire corre los tests con "mvn test". Usa testng.xml, donde están los dos navegadores. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -50,7 +50,7 @@
                     </suiteXmlFiles>
                 </configuration>
             </plugin>
-            <!-- Builds the report with "mvn allure:serve" or "mvn allure:report" -->
+            <!-- Genera el reporte con "mvn allure:serve" o "mvn allure:report" -->
             <plugin>
                 <groupId>io.qameta.allure</groupId>
                 <artifactId>allure-maven</artifactId>

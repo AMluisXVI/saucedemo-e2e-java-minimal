@@ -14,19 +14,19 @@ import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 
 /**
- * Parent class of the tests. It opens a new browser before each test and closes it after,
- * so every test starts clean and no test depends on another one.
+ * Clase padre de los tests. Abre un navegador nuevo antes de cada test y lo cierra después,
+ * así cada test empieza limpio y ninguno depende de otro.
  */
 public class BaseTest {
 
-    // protected: the test classes that extend BaseTest can use it
+    // protected: las clases de test que extienden BaseTest pueden usarlo
     protected WebDriver driver;
 
     /**
-     * Runs before each test method (@BeforeMethod).
-     * The browser name comes from testng.xml (@Parameters). If there is none, for example when the test
-     * is started from the IDE, @Optional uses "chrome".
-     * Each <test> block in testng.xml gets its own test object, so Chrome and Firefox do not share this driver.
+     * Se ejecuta antes de cada método de test (@BeforeMethod).
+     * El nombre del navegador viene de testng.xml (@Parameters). Si no hay, por ejemplo cuando el test
+     * se lanza desde el IDE, @Optional usa "chrome".
+     * Cada bloque <test> de testng.xml tiene su propio objeto de test, así Chrome y Firefox no comparten este driver.
      */
     @BeforeMethod
     @Parameters("browser")
@@ -37,21 +37,21 @@ public class BaseTest {
             driver = new ChromeDriver(chromeOptions());
         }
         driver.manage().window().maximize();
-        // Implicit wait: when an element is not on the page yet, Selenium keeps looking for up to 10 seconds
+        // Espera implícita: si un elemento aún no está en la página, Selenium lo sigue buscando hasta 10 segundos
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.get("https://www.saucedemo.com/");
     }
 
-    /** Runs after each test method (@AfterMethod), even when the test failed: closes the browser. */
+    /** Se ejecuta después de cada método de test (@AfterMethod), aunque el test falle: cierra el navegador. */
     @AfterMethod
     public void tearDown() {
-        // driver is null if the browser could not start
+        // driver es null si el navegador no pudo arrancar
         if (driver != null) {
             driver.quit();
         }
     }
 
-    // Without this, Chrome shows a "change your password" popup after login that blocks the clicks
+    // Sin esto, Chrome muestra tras el login un aviso de "cambia tu contraseña" que bloquea los clics
     private ChromeOptions chromeOptions() {
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("credentials_enable_service", false);

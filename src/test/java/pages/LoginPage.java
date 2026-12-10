@@ -4,15 +4,15 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 /**
- * Page Object for the login page (the first page of the site).
- * A Page Object keeps the locators and actions of one page together, so the tests never touch locators.
+ * Page Object de la página de login (la primera página del sitio).
+ * Un Page Object junta los localizadores y las acciones de una página, así los tests nunca tocan localizadores.
  */
 public class LoginPage {
 
-    // The browser this page works in. It comes from the test.
+    // El navegador en el que trabaja esta página. Viene del test.
     private WebDriver driver;
 
-    // Locators: how Selenium finds each element. "#user-name" is a CSS selector meaning "the element with id user-name".
+    // Localizadores: cómo encuentra Selenium cada elemento. "#user-name" es un selector CSS que significa "el elemento con id user-name".
     private By usernameField = By.cssSelector("#user-name");
     private By passwordField = By.cssSelector("#password");
     private By loginButton = By.cssSelector("#login-button");
@@ -21,7 +21,7 @@ public class LoginPage {
         this.driver = driver;
     }
 
-    /** Types the username and password and clicks Login. Returns the next page: the products page. */
+    /** Escribe el usuario y la contraseña y hace clic en Login. Devuelve la siguiente página: la de productos. */
     public ProductsPage login(String username, String password) {
         driver.findElement(usernameField).sendKeys(username);
         driver.findElement(passwordField).sendKeys(password);
