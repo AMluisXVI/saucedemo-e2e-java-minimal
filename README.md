@@ -1,76 +1,76 @@
 <div align="center">
 
-<img src=".github/readme/header.svg" width="100%" alt="SauceDemo checkout tests, minimal version (Java + Selenium + TestNG)"/>
+<img src=".github/readme/header.svg" width="100%" alt="Tests de checkout de SauceDemo, versión mínima (Java + Selenium + TestNG)"/>
 
 ![Java](https://img.shields.io/badge/Java-17-E76F00?style=flat-square&logo=openjdk&logoColor=E76F00&labelColor=000000) ![Selenium](https://img.shields.io/badge/Selenium-WebDriver_4-43B02A?style=flat-square&logo=selenium&logoColor=43B02A&labelColor=000000) ![TestNG](https://img.shields.io/badge/TestNG-DataProvider-ffb86c?style=flat-square&labelColor=000000) ![Browsers](https://img.shields.io/badge/Chrome_+_Firefox-parallel-58a6ff?style=flat-square&labelColor=000000) ![Allure](https://img.shields.io/badge/Allure-8%2F8_passed-39d353?style=flat-square&labelColor=000000)
 
 </div>
 
-Automated UI tests for [saucedemo.com](https://www.saucedemo.com/) written in Java with Selenium WebDriver and TestNG. They run in **Chrome and Firefox at the same time** and produce an Allure report.
+Tests automatizados de interfaz para [saucedemo.com](https://www.saucedemo.com/), escritos en Java con Selenium WebDriver y TestNG. Corren en **Chrome y Firefox al mismo tiempo** y generan un reporte de Allure.
 
-**Highlights:** 2 use cases × 2 data rows × 2 browsers = 8 tests · Page Object Model · TestNG `@DataProvider` · CSS and XPath locators · Allure report.
+**Lo principal:** 2 casos de uso × 2 filas de datos × 2 navegadores = 8 tests · Page Object Model · `@DataProvider` de TestNG · localizadores CSS y XPath · reporte de Allure.
 
-> This is the **minimal version**. The full version, with Cucumber (BDD), Log4j2 and more design patterns: [saucedemo-e2e-java](https://github.com/AMluisXVI/saucedemo-e2e-java).
+> Esta es la **versión mínima**. La versión completa, con Cucumber (BDD), Log4j2 y más patrones de diseño: [saucedemo-e2e-java](https://github.com/AMluisXVI/saucedemo-e2e-java).
 
 <a id="test-cases"></a>
-<img src=".github/readme/s01.svg" width="100%" alt="Test cases"/>
+<img src=".github/readme/s01.svg" width="100%" alt="Casos de prueba"/>
 
 
-| Test | Steps |
+| Test | Pasos |
 |---|---|
-| **UC-1** `checkoutOneItem` | Log in as `standard_user`, add one product, check it is in the cart, fill in First Name, Last Name and Zip, finish, check "Thank you for your order!" |
-| **UC-2** `checkoutTwoItems` | Same flow with two products. It also checks that both are in the cart and that the **item total equals the sum of both product prices** |
+| **UC-1** `checkoutOneItem` | Inicia sesión como `standard_user`, agrega un producto, comprueba que está en el carrito, llena First Name, Last Name y Zip, termina y comprueba "Thank you for your order!" |
+| **UC-2** `checkoutTwoItems` | El mismo flujo con dos productos. Además comprueba que los dos están en el carrito y que el **item total es igual a la suma de los precios de ambos productos** |
 
-The product names come from a TestNG `@DataProvider`, so each test runs with 2 data rows: 4 runs × 2 browsers = 8 tests, all passing in the last Allure report.
+Los nombres de los productos vienen de un `@DataProvider` de TestNG, así que cada test corre con 2 filas de datos: 4 ejecuciones × 2 navegadores = 8 tests, todos en verde en el último reporte de Allure.
 
-Locators use **CSS selectors** (for example `#user-name`, `.shopping_cart_link`) and **XPath** (for example the product card found by the product name).
+Los localizadores usan **selectores CSS** (por ejemplo `#user-name`, `.shopping_cart_link`) y **XPath** (por ejemplo, la tarjeta del producto encontrada por su nombre).
 
 <a id="project-structure"></a>
-<img src=".github/readme/s02.svg" width="100%" alt="Project structure"/>
+<img src=".github/readme/s02.svg" width="100%" alt="Estructura del proyecto"/>
 
 
 ```
-├── pom.xml                  # libraries and plugins
-├── testng.xml               # Chrome and Firefox in parallel
+├── pom.xml                  # librerías y plugins
+├── testng.xml               # Chrome y Firefox en paralelo
 └── src/test
     ├── java
-    │   ├── pages            # Page Object Model: one class per page
+    │   ├── pages            # Page Object Model: una clase por página
     │   │   ├── LoginPage.java
     │   │   ├── ProductsPage.java
     │   │   ├── CartPage.java
     │   │   └── CheckoutPage.java
     │   └── tests
-    │       ├── BaseTest.java       # opens the browser before each test and closes it after
-    │       └── CheckoutTest.java   # UC-1 and UC-2
+    │       ├── BaseTest.java       # abre el navegador antes de cada test y lo cierra después
+    │       └── CheckoutTest.java   # UC-1 y UC-2
     └── resources/allure.properties
 ```
 
 <a id="run-locally"></a>
-<img src=".github/readme/s03.svg" width="100%" alt="Run locally"/>
+<img src=".github/readme/s03.svg" width="100%" alt="Ejecutar en local"/>
 
 
-**Requirements:** JDK 17 or newer, Maven 3.9+, Google Chrome and Mozilla Firefox. You don't need to download chromedriver or geckodriver: Selenium Manager downloads the right one for each browser.
+**Requisitos:** JDK 17 o superior, Maven 3.9+, Google Chrome y Mozilla Firefox. No hace falta descargar chromedriver ni geckodriver: Selenium Manager descarga el correcto para cada navegador.
 
 ```bash
 mvn clean test
 ```
 
-`testng.xml` has one block per browser, and `parallel="tests"` runs both blocks at the same time.
+`testng.xml` tiene un bloque por navegador, y `parallel="tests"` corre los dos bloques al mismo tiempo.
 
 <a id="allure-report"></a>
-<img src=".github/readme/s04.svg" width="100%" alt="Allure report"/>
+<img src=".github/readme/s04.svg" width="100%" alt="Reporte de Allure"/>
 
 
 ```bash
-mvn allure:serve     # build the report and open it in the browser
-mvn allure:report    # static report in target/site/allure-maven-plugin/index.html
+mvn allure:serve     # genera el reporte y lo abre en el navegador
+mvn allure:report    # reporte estático en target/site/allure-maven-plugin/index.html
 ```
 
-The first time, Maven downloads the Allure tool. In the *Suites* tab the tests are grouped by browser (Chrome / Firefox).
+La primera vez, Maven descarga la herramienta de Allure. En la pestaña *Suites* los tests aparecen agrupados por navegador (Chrome / Firefox).
 
-| Overview | Test detail |
+| Resumen | Detalle de un test |
 |---|---|
-| ![Allure overview](.github/readme/overview.png) | ![Allure test detail](.github/readme/test.png) |
+| ![Resumen de Allure](.github/readme/overview.png) | ![Detalle de un test en Allure](.github/readme/test.png) |
 
 <br>
 
